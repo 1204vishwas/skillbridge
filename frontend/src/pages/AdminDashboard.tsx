@@ -64,7 +64,9 @@ export default function AdminDashboard() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Admin Dashboard</h1>
+      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+        Admin Dashboard
+      </h1>
       <p className="mt-1 text-slate-500">Platform analytics and user management</p>
 
       {/* KPI cards */}
@@ -122,21 +124,53 @@ export default function AdminDashboard() {
           </h3>
           <ul className="mt-2 space-y-2 text-sm">
             {stats.recentApplications.map((a) => (
-              <li key={a._id} className="flex items-center justify-between">
-                <span className="text-slate-600 dark:text-slate-300">
+              <li key={a._id} className="flex flex-wrap items-center justify-between gap-2">
+                <span className="min-w-0 text-slate-600 dark:text-slate-300">
                   <span className="font-medium">{a.applicant?.name || 'User'}</span> →{' '}
                   {a.job?.title || 'job'}
                 </span>
-                <span className="text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
+                <span className="shrink-0 text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
 
-      {/* Users table */}
+      {/* Users */}
       <h2 className="mt-10 text-xl font-bold text-slate-900 dark:text-white">Users</h2>
-      <div className="card mt-4 overflow-hidden">
+
+      {/* Mobile cards */}
+      <div className="mt-4 space-y-3 md:hidden">
+        {users.map((u) => (
+          <div key={u._id} className="card p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-semibold text-slate-900 dark:text-white">{u.name}</p>
+                <p className="break-all text-sm text-slate-500">{u.email}</p>
+              </div>
+              <span className="badge shrink-0 bg-slate-100 capitalize text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                {u.role}
+              </span>
+            </div>
+            <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs dark:border-slate-800">
+              <span className="text-slate-400">
+                Joined {u.createdAt ? timeAgo(u.createdAt) : '—'}
+              </span>
+              {u.role !== 'admin' && (
+                <button
+                  onClick={() => deleteUser(u._id)}
+                  className="font-medium text-red-600 hover:underline"
+                >
+                  Delete
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop table */}
+      <div className="card mt-4 hidden overflow-hidden md:block">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">

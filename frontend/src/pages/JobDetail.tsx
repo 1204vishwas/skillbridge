@@ -74,18 +74,20 @@ export default function JobDetail() {
       <div className="mt-4 grid gap-6 lg:grid-cols-3">
         {/* Main */}
         <div className="lg:col-span-2">
-          <div className="card p-6">
-            <div className="flex items-start gap-4">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-900/40 dark:text-brand-300">
-                <IconBriefcase className="h-7 w-7" />
+          <div className="card p-4 sm:p-6">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 sm:h-14 sm:w-14 dark:bg-brand-900/40 dark:text-brand-300">
+                <IconBriefcase className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
-              <div className="flex-1">
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{job.title}</h1>
+              <div className="min-w-0 flex-1">
+                <h1 className="break-words text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
+                  {job.title}
+                </h1>
                 <p className="text-slate-500">{job.company}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <TypeBadge type={job.type} />
                   <span className="inline-flex items-center gap-1 text-sm text-slate-500">
-                    <IconMapPin className="h-4 w-4" /> {job.location}
+                    <IconMapPin className="h-4 w-4 shrink-0" /> {job.location}
                   </span>
                   <span className="text-sm text-slate-400">· Posted {timeAgo(job.createdAt)}</span>
                 </div>
@@ -133,17 +135,17 @@ export default function JobDetail() {
               {formatSalary(job.salaryMin, job.salaryMax)}
             </p>
             <dl className="mt-4 space-y-2 text-sm">
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-3">
                 <dt className="text-slate-500">Experience</dt>
-                <dd className="font-medium">{job.experience}</dd>
+                <dd className="text-right font-medium">{job.experience}</dd>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-3">
                 <dt className="text-slate-500">Category</dt>
-                <dd className="font-medium">{job.category}</dd>
+                <dd className="text-right font-medium">{job.category}</dd>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-3">
                 <dt className="text-slate-500">Type</dt>
-                <dd className="font-medium">{job.type}</dd>
+                <dd className="text-right font-medium">{job.type}</dd>
               </div>
             </dl>
 

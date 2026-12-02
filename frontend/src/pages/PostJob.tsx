@@ -83,12 +83,12 @@ export default function PostJob() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
+      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
         {isEdit ? 'Edit Job' : 'Post a New Job'}
       </h1>
       <p className="mt-1 text-slate-500">Fill in the details below to publish your opening.</p>
 
-      <form onSubmit={submit} className="card mt-6 space-y-4 p-6">
+      <form onSubmit={submit} className="card mt-6 space-y-4 p-4 sm:p-6">
         {error && (
           <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-300">
             {error}
@@ -172,12 +172,12 @@ export default function PostJob() {
           />
         </div>
 
-        <div className="flex gap-3">
-          <button type="submit" className="btn-primary" disabled={saving}>
-            {saving ? 'Saving...' : isEdit ? 'Update Job' : 'Publish Job'}
-          </button>
-          <button type="button" onClick={() => navigate('/recruiter')} className="btn-secondary">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row">
+          <button type="button" onClick={() => navigate('/recruiter')} className="btn-secondary w-full sm:w-auto">
             Cancel
+          </button>
+          <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
+            {saving ? 'Saving...' : isEdit ? 'Update Job' : 'Publish Job'}
           </button>
         </div>
       </form>

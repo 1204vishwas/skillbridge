@@ -67,17 +67,17 @@ export default function Profile() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <h1 className="text-3xl font-bold text-slate-900 dark:text-white">My Profile</h1>
+      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">My Profile</h1>
       <p className="mt-1 text-slate-500 capitalize">Signed in as {user.role}</p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         {/* Summary card */}
-        <div className="card h-fit p-6 text-center">
+        <div className="card h-fit p-5 text-center sm:p-6">
           <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-brand-600 text-2xl font-bold text-white">
             {user.name.charAt(0).toUpperCase()}
           </div>
           <h2 className="mt-3 font-bold text-slate-900 dark:text-white">{user.name}</h2>
-          <p className="text-sm text-slate-500">{user.email}</p>
+          <p className="break-all text-sm text-slate-500">{user.email}</p>
           {user.headline && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{user.headline}</p>}
           {(user.skills?.length ?? 0) > 0 && (
             <div className="mt-3 flex flex-wrap justify-center gap-1.5">
@@ -121,7 +121,7 @@ export default function Profile() {
         </div>
 
         {/* Edit form */}
-        <form onSubmit={save} className="card space-y-4 p-6 lg:col-span-2">
+        <form onSubmit={save} className="card space-y-4 p-4 sm:p-6 lg:col-span-2">
           {msg && (
             <p className="rounded-lg bg-slate-100 p-3 text-sm dark:bg-slate-800">{msg}</p>
           )}
@@ -155,7 +155,7 @@ export default function Profile() {
             <label className="label">Bio</label>
             <textarea className="input min-h-[100px]" value={form.bio} onChange={set('bio')} />
           </div>
-          <button type="submit" className="btn-primary" disabled={saving}>
+          <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
             {saving ? 'Saving...' : 'Save Changes'}
           </button>
         </form>

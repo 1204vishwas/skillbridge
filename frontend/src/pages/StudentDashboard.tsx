@@ -73,12 +73,12 @@ export default function StudentDashboard() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
             Hi, {user?.name.split(' ')[0]} 👋
           </h1>
           <p className="text-slate-500">Track your applications and saved jobs</p>
         </div>
-        <Link to="/jobs" className="btn-primary">
+        <Link to="/jobs" className="btn-primary w-full sm:w-auto">
           Find more jobs
         </Link>
       </div>
@@ -156,22 +156,14 @@ export default function StudentDashboard() {
           </button>
         </div>
       ) : (
-        <div className="card mt-4 overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
-                <tr>
-                  <th className="px-5 py-3">Job</th>
-                  <th className="px-5 py-3">Company</th>
-                  <th className="px-5 py-3">Applied</th>
-                  <th className="px-5 py-3">Status</th>
-                  <th className="px-5 py-3 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                {visibleApps.map((a) => (
-                  <tr key={a._id} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
-                    <td className="px-5 py-3 font-medium">
+        <>
+          {/* Mobile cards */}
+          <div className="mt-4 space-y-3 md:hidden">
+            {visibleApps.map((a) => (
+              <div key={a._id} className="card p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-slate-900 dark:text-white">
                       {a.job ? (
                         <Link to={`/jobs/${a.job._id}`} className="hover:text-brand-600">
                           {a.job.title}
@@ -179,26 +171,69 @@ export default function StudentDashboard() {
                       ) : (
                         <span className="text-slate-400">Removed</span>
                       )}
-                    </td>
-                    <td className="px-5 py-3 text-slate-500">{a.job?.company || '—'}</td>
-                    <td className="px-5 py-3 text-slate-500">{timeAgo(a.createdAt)}</td>
-                    <td className="px-5 py-3">
-                      <StatusBadge status={a.status} />
-                    </td>
-                    <td className="px-5 py-3 text-right">
-                      <button
-                        onClick={() => withdraw(a._id)}
-                        className="text-xs font-medium text-red-600 hover:underline"
-                      >
-                        Withdraw
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </p>
+                    <p className="text-sm text-slate-500">{a.job?.company || '—'}</p>
+                  </div>
+                  <StatusBadge status={a.status} />
+                </div>
+                <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs dark:border-slate-800">
+                  <span className="text-slate-400">Applied {timeAgo(a.createdAt)}</span>
+                  <button
+                    onClick={() => withdraw(a._id)}
+                    className="font-medium text-red-600 hover:underline"
+                  >
+                    Withdraw
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
+
+          {/* Desktop table */}
+          <div className="card mt-4 hidden overflow-hidden md:block">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
+                  <tr>
+                    <th className="px-5 py-3">Job</th>
+                    <th className="px-5 py-3">Company</th>
+                    <th className="px-5 py-3">Applied</th>
+                    <th className="px-5 py-3">Status</th>
+                    <th className="px-5 py-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {visibleApps.map((a) => (
+                    <tr key={a._id} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
+                      <td className="px-5 py-3 font-medium">
+                        {a.job ? (
+                          <Link to={`/jobs/${a.job._id}`} className="hover:text-brand-600">
+                            {a.job.title}
+                          </Link>
+                        ) : (
+                          <span className="text-slate-400">Removed</span>
+                        )}
+                      </td>
+                      <td className="px-5 py-3 text-slate-500">{a.job?.company || '—'}</td>
+                      <td className="px-5 py-3 text-slate-500">{timeAgo(a.createdAt)}</td>
+                      <td className="px-5 py-3">
+                        <StatusBadge status={a.status} />
+                      </td>
+                      <td className="px-5 py-3 text-right">
+                        <button
+                          onClick={() => withdraw(a._id)}
+                          className="text-xs font-medium text-red-600 hover:underline"
+                        >
+                          Withdraw
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );

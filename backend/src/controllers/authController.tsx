@@ -11,7 +11,10 @@ export async function register(req: Request, res: Response): Promise<void> {
     role?: string;
   };
 
-  if (!name || !email || !password) {
+  const trimmedName = name?.trim();
+  const normalizedEmail = email?.trim().toLowerCase();
+
+  if (!trimmedName || !normalizedEmail || !password) {
     res.status(400);
     throw new Error('Name, email and password are required');
   }
@@ -23,13 +26,18 @@ export async function register(req: Request, res: Response): Promise<void> {
     throw new Error('Invalid role');
   }
 
-  const exists = await User.findOne({ email });
+  const exists = await User.findOne({ email: normalizedEmail });
   if (exists) {
     res.status(409);
     throw new Error('An account with this email already exists');
   }
 
-  const user = await User.create({ name, email, password, role: safeRole });
+  const user = await User.create({
+    name: trimmedName,
+    email: normalizedEmail,
+    password,
+    role: safeRole,
+  });
   const token = signToken(user._id);
 
   res.status(201).json({ token, user });
@@ -38,13 +46,14 @@ export async function register(req: Request, res: Response): Promise<void> {
 /** POST /api/auth/login */
 export async function login(req: Request, res: Response): Promise<void> {
   const { email, password } = req.body as { email?: string; password?: string };
+  const normalizedEmail = email?.trim().toLowerCase();
 
-  if (!email || !password) {
+  if (!normalizedEmail || !password) {
     res.status(400);
     throw new Error('Email and password are required');
   }
 
-  const user = await User.findOne({ email }).select('+password');
+  const user = await User.findOne({ email: normalizedEmail }).select('+password');
   if (!user || !(await user.comparePassword(password))) {
     res.status(401);
     throw new Error('Invalid email or password');

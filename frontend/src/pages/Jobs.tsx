@@ -80,15 +80,17 @@ export default function Jobs() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Browse Jobs & Internships</h1>
+      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+        Browse Jobs &amp; Internships
+      </h1>
       <p className="mt-1 text-slate-500">
         {pageInfo ? `${pageInfo.total} opportunities available` : 'Find your next opportunity'}
       </p>
 
       {/* Filters */}
       <div className="card mt-6 p-4">
-        <form onSubmit={onSearchSubmit} className="grid gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-5">
+        <form onSubmit={onSearchSubmit} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="relative sm:col-span-2 lg:col-span-5">
             <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               className="input pl-9"
@@ -98,13 +100,13 @@ export default function Jobs() {
             />
           </div>
           <input
-            className="input md:col-span-3"
+            className="input lg:col-span-3"
             placeholder="Location"
             defaultValue={location}
             onBlur={(e) => update({ location: e.target.value })}
           />
           <select
-            className="input md:col-span-2"
+            className="input lg:col-span-2"
             value={type}
             onChange={(e) => update({ type: e.target.value })}
           >
@@ -115,7 +117,7 @@ export default function Jobs() {
               </option>
             ))}
           </select>
-          <button type="submit" className="btn-primary md:col-span-2">
+          <button type="submit" className="btn-primary sm:col-span-2 lg:col-span-2">
             Search
           </button>
         </form>

@@ -16,7 +16,7 @@ export default function Pagination({ page, pages, onChange }: Props) {
     'inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium transition';
 
   return (
-    <nav className="mt-8 flex items-center justify-center gap-1.5">
+    <nav className="mt-8 flex flex-wrap items-center justify-center gap-1.5">
       <button
         className={`${btn} border border-slate-300 disabled:opacity-40 dark:border-slate-700`}
         onClick={() => onChange(page - 1)}

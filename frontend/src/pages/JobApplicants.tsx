@@ -33,7 +33,9 @@ export default function JobApplicants() {
       <Link to="/recruiter" className="text-sm text-brand-600 hover:underline">
         ← Back to dashboard
       </Link>
-      <h1 className="mt-3 text-3xl font-bold text-slate-900 dark:text-white">Applicants</h1>
+      <h1 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+        Applicants
+      </h1>
       <p className="mt-1 text-slate-500">
         {loading ? 'Loading…' : `${apps.length} candidate${apps.length === 1 ? '' : 's'} applied`}
       </p>
@@ -52,21 +54,21 @@ export default function JobApplicants() {
           {apps.map((a) => {
             const applicant = a.applicant as User;
             return (
-              <div key={a._id} className="card p-5">
+              <div key={a._id} className="card p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="grid h-11 w-11 place-items-center rounded-full bg-brand-600 font-semibold text-white">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-600 font-semibold text-white">
                       {applicant.name.charAt(0).toUpperCase()}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-semibold text-slate-900 dark:text-white">{applicant.name}</p>
-                      <p className="text-sm text-slate-500">{applicant.email}</p>
+                      <p className="break-all text-sm text-slate-500">{applicant.email}</p>
                       {applicant.headline && (
                         <p className="text-sm text-slate-500">{applicant.headline}</p>
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-2">
                     <StatusBadge status={a.status} />
                     <span className="text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
                   </div>
@@ -89,7 +91,7 @@ export default function JobApplicants() {
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <label className="text-xs font-medium text-slate-500">Update status:</label>
                   <select
-                    className="input max-w-[180px] !py-1.5 !text-sm"
+                    className="input w-full !py-1.5 !text-sm sm:max-w-[180px]"
                     value={a.status}
                     onChange={(e) => changeStatus(a._id, e.target.value as ApplicationStatus)}
                   >

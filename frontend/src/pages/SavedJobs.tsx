@@ -31,7 +31,7 @@ export default function SavedJobs() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Saved Jobs</h1>
+      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">Saved Jobs</h1>
       <p className="mt-1 text-slate-500">Opportunities you bookmarked for later</p>
 
       {loading ? (

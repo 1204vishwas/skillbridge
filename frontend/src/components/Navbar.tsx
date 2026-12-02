@@ -46,8 +46,8 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link to="/" className="flex items-center gap-2">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <Link to="/" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2">
           <IconLogo className="h-8 w-8 text-brand-600" />
           <span className="text-lg font-extrabold tracking-tight">
             Skill<span className="text-brand-600">Bridge</span>
@@ -74,11 +74,11 @@ export default function Navbar() {
           </button>
           {user ? (
             <div className="flex items-center gap-2">
-              <Link to="/profile" className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-600 text-sm font-semibold text-white">
+              <Link to="/profile" className="flex min-w-0 items-center gap-2 rounded-lg px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-semibold text-white">
                   {user.name.charAt(0).toUpperCase()}
                 </span>
-                <span className="text-sm font-medium">{user.name.split(' ')[0]}</span>
+                <span className="max-w-[120px] truncate text-sm font-medium">{user.name.split(' ')[0]}</span>
               </Link>
               <button onClick={handleLogout} className="btn-ghost !px-2" title="Logout">
                 <IconLogout className="h-5 w-5" />

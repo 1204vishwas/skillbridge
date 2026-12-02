@@ -33,17 +33,19 @@ export default function RecruiterDashboard() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Recruiter Dashboard</h1>
+          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+            Recruiter Dashboard
+          </h1>
           <p className="text-slate-500">Manage your job postings and applicants</p>
         </div>
-        <Link to="/recruiter/post" className="btn-primary">
+        <Link to="/recruiter/post" className="btn-primary w-full sm:w-auto">
           <IconPlus className="h-4 w-4" /> Post a Job
         </Link>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="card flex items-center gap-4 p-5">
-          <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-900/40 dark:text-brand-300">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-900/40 dark:text-brand-300">
             <IconBriefcase className="h-6 w-6" />
           </div>
           <div>
@@ -52,7 +54,7 @@ export default function RecruiterDashboard() {
           </div>
         </div>
         <div className="card flex items-center gap-4 p-5">
-          <div className="grid h-12 w-12 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300">
             <IconBriefcase className="h-6 w-6" />
           </div>
           <div>
@@ -79,20 +81,20 @@ export default function RecruiterDashboard() {
           {jobs.map((job) => (
             <div
               key={job._id}
-              className="card flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between"
+              className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
             >
-              <div>
-                <div className="flex items-center gap-2">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link to={`/jobs/${job._id}`} className="font-semibold hover:text-brand-600">
                     {job.title}
                   </Link>
                   <TypeBadge type={job.type} />
                 </div>
-                <p className="text-sm text-slate-500">
+                <p className="mt-0.5 text-sm text-slate-500">
                   {job.company} · {job.location} · posted {timeAgo(job.createdAt)}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex shrink-0 flex-wrap gap-2">
                 <Link
                   to={`/recruiter/jobs/${job._id}/applicants`}
                   className="btn-primary !py-1.5 !text-xs"

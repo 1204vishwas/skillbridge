@@ -10,7 +10,7 @@ export default function Footer() {
             Skill<span className="text-brand-600">Bridge</span>
           </span>
         </div>
-        <p className="text-sm text-slate-500">
+        <p className="text-center text-sm text-slate-500 md:text-right">
           © {new Date().getFullYear()} SkillBridge — Full-Stack Career Portal. Built with React,
           Node.js &amp; MongoDB.
         </p>
